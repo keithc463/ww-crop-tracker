@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WW crop tracker</title>
+    <meta name="description" content="Track a Travian Wonder of the World village's crop from pasted marketplace pages." />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>WW crop tracker</h1>
+        <p class="muted">
+          The granary of each Wonder of the World village over time: its upkeep burns crop, every delivery on its way
+          (each run of 2× / 3× merchants too) lifts it, and it can't go past the granary. Everything stays in this
+          browser; share it with a link.
+        </p>
+      </header>
+
+      <div id="shared"></div>
+
+      <section class="card" id="paste-card">
+        <h2>Paste the WW's marketplace</h2>
+        <ol class="muted steps">
+          <li>In Travian, open the WW village's <b>Marketplace → Send resources</b>.</li>
+          <li>Hold the mouse on the <b>crop</b> in the top bar (so its "Empty in" tooltip is copied too).</li>
+          <li>Press <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>Ctrl</kbd>+<kbd>C</kbd>, paste below and Save.</li>
+        </ol>
+        <textarea id="paste" rows="6" placeholder="Paste the marketplace page here"></textarea>
+        <div class="row">
+          <label class="field">
+            <span>WW coordinates (only if the page doesn't show them)</span>
+            <input id="coords" placeholder="12|-34" size="10" />
+          </label>
+          <button id="save" class="primary">Save</button>
+        </div>
+        <div id="paste-result"></div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2 class="grow">Share</h2>
+          <button id="share-link">Copy share link</button>
+          <button id="share-file">Download share file</button>
+          <label class="button">Open share file<input id="open-file" type="file" accept=".json,application/json" hidden /></label>
+        </div>
+        <p class="muted">
+          A share link carries the latest paste of every WW and who sent what so far; leaders open it to see the same
+          graph. It's a snapshot: paste again and share a new link to update it. The data is after the <code>#</code>, so
+          it's never sent to any server.
+        </p>
+        <div id="share-result"></div>
+      </section>
+
+      <div id="wws"></div>
+
+      <footer class="muted">
+        Times are server time (from the pasted page's "Server time"). Deliveries sent after a paste aren't known until
+        the next one.
+      </footer>
+    </main>
+  </body>
+</html>
